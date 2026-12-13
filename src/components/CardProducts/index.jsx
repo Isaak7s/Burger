@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 
-import { useCard } from '../../hooks/CardContext';
+import { useCart } from '../../hooks/CartContext';
 import { CardButton } from '../CardButton';
 import { Container, CardImg } from './styles';
 
 export function CardProducts({ products }) {
-  const { addProductinCart } = useCard();
+  const { addProductinCart } = useCart();
 
   if (!products) return null;
 
