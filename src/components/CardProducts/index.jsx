@@ -1,9 +1,12 @@
 import PropTypes from 'prop-types';
 
+import { useCard } from '../../hooks/CardContext';
 import { CardButton } from '../CardButton';
 import { Container, CardImg } from './styles';
 
 export function CardProducts({ products }) {
+  const { addProductinCart } = useCard();
+
   if (!products) return null;
 
   return (
@@ -14,7 +17,7 @@ export function CardProducts({ products }) {
         <strong>{products.currentValue}</strong>
         <CardImg src={products.url} alt={products.name} />
       </div>
-      <CardButton />
+      <CardButton onClick={() => addProductinCart(products)} />
     </Container>
   );
 }
