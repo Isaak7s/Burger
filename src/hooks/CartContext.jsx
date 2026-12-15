@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState, useMemo } from 'react';
@@ -81,18 +82,22 @@ export const CartProvider = ({ children }) => {
     }
   }, []);
 
+  const memoizedValue = useMemo(
+    () => ({
+      cartProduct,
+      addProductinCart,
+      clearCart,
+      deleteProductinCart,
+      increaseProductinCart,
+      decreaseProductinCart,
+      updateLocalStorage,
+    }),
+
+    [cartProduct]
+  );
+
   return (
-    <CartContext.Provider
-      value={{
-        cartProduct,
-        addProductinCart,
-        clearCart,
-        deleteProductinCart,
-        increaseProductinCart,
-        decreaseProductinCart,
-        updateLocalStorage,
-      }}
-    >
+    <CartContext.Provider value={memoizedValue}>
       {children}
     </CartContext.Provider>
   );
