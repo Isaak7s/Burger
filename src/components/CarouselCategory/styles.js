@@ -40,7 +40,7 @@ export const ContainerIteis = styled.div`
   display: flex;
   flex-direction: row;
 
-  background: url('${(props) => props.imageUrl}') no-repeat center;
+  background: url('${(props) => props.$imageUrl}') no-repeat center;
   background-size: cover;
 
   width: 310px;

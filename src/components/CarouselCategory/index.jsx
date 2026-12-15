@@ -60,7 +60,7 @@ export function CarouselCategory() {
           categories.map((category) => (
             <ContainerIteis
               key={category.id}
-              imageUrl={category.url}
+              $imageUrl={category.url}
               // ALTERADO: /menu em minúsculo para bater com a rota
               //onClick={() => navigate(`/Menu?category=${category.id}`)}
             >
