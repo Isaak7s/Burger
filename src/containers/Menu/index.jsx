@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { CardProducts } from '../../components/CardProducts';
-import { Footer } from '../../components/footer';
-import { Header } from '../../components/Header';
+import { CardProducts, Header, Footer } from '../../components';
 import { api } from '../../services/api';
 import { formatPrice } from '../../utils/formatprice';
 import {

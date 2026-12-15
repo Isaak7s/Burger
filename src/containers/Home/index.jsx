@@ -1,7 +1,9 @@
-import { CarouselCategory } from '../../components/CarouselCategory';
-import { CarouselProducts } from '../../components/CarouselProducts';
-import { Footer } from '../../components/footer';
-import { Header } from '../../components/Header';
+import {
+  CarouselCategory,
+  CarouselProducts,
+  Footer,
+  Header,
+} from '../../components';
 import { ContainerHeader, CarouselContainer } from './styles';
 
 export function Home() {
@@ -23,3 +25,5 @@ export function Home() {
     </ContainerHeader>
   );
 }
+
+export default Home;
