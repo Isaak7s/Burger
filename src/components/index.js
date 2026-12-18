@@ -7,3 +7,4 @@ export * from './CartItensView';
 export * from './Footer';
 export * from './Header';
 export * from './OrderSummary';
+export * from './Table';
