@@ -1,3 +1,6 @@
 import styled from 'styled-components';
 
-export const Container = styled.main``;
+export const ConteinerTable = styled.main`
+  width: 843px;
+  height: 522;
+`;

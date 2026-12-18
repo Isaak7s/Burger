@@ -16,10 +16,9 @@ export function Cart() {
       <CheckoutContent>
         <h1>Checkout - Pedido</h1>
         <hr></hr>
-        <OrderSummary />
-        <CartItensView />
       </CheckoutContent>
-
+      <OrderSummary />
+      <CartItensView />
       <Footer />
     </ContainerHeader>
   );
