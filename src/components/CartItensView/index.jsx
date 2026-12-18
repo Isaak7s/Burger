@@ -19,7 +19,7 @@ export function CartItensView() {
       </Table.Header>
 
       <Table.Body>
-        {cartProduct?.length > 3 ? (
+        {cartProduct?.length > 1 ? (
           cartProduct.map((product) => (
             <Table.Tr key={product.id}>
               <Table.Td>

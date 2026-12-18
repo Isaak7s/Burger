@@ -27,11 +27,15 @@ export const CartProvider = ({ children }) => {
       // Produto novo: entra com quantity 1 e nunca altera o objeto original
       // Gera ID único para cada item no carrinho (caso o produto não tenha ID único)
       // Usa crypto.randomUUID se disponível, senão fallback para timestamp + random
-      const uniqueId = typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+      const uniqueId =
+        typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now() + '-' + Math.random().toString(36).substr(2, 9);
 
-      const newProductsInCart = [...cartProduct, { ...product, id: uniqueId, quantity: 1 }];
+      const newProductsInCart = [
+        ...cartProduct,
+        { ...product, id: uniqueId, quantity: 1 },
+      ];
 
       setCartProduct(newProductsInCart);
       updateLocalStorage(newProductsInCart);
