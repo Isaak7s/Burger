@@ -1,5 +1,5 @@
 import { useCart } from '../../hooks/CartContext';
-import Table from '../Table';
+import { Table } from '../Table';
 import { ConteinerTable } from './styles';
 
 export function CartItensView() {
