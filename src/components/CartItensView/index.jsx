@@ -1,4 +1,5 @@
 import { useCart } from '../../hooks/CartContext';
+import { formatPrice } from '../../utils/formatprice';
 import { Table } from '../Table';
 
 export function CartItensView() {
@@ -40,7 +41,9 @@ export function CartItensView() {
               </Table.Td>
               <Table.Td>
                 {/* Se tiver o formatPrice, use ele aqui */}
-                <strong>R$ {product.quantity * product.price}</strong>
+                <strong>
+                  R$ {formatPrice(product.quantity * product.price)}
+                </strong>
               </Table.Td>
             </Table.Tr>
           ))

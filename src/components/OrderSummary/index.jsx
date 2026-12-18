@@ -1,9 +1,19 @@
-import { Container } from './styles';
+import { Table } from '../Table';
+//import { Container } from './styles';
 
 export function OrderSummary() {
   return (
-    <Container>
-      <h1>Resumo do pedido</h1>
-    </Container>
+    <Table.Root>
+      <Table.Header>
+        <Table.Tr>
+          <Table.Th>Resumo do pedido</Table.Th>
+        </Table.Tr>
+      </Table.Header>
+      <Table.Body>
+        <Table.Tr>
+          <Table.Td></Table.Td>
+        </Table.Tr>
+      </Table.Body>
+    </Table.Root>
   );
 }
