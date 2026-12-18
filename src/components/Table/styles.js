@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const Root = styled.table`
-  width: 100%;
+  width: 50%;
   border-collapse: collapse;
   margin-top: 20px;
   background: #fff;

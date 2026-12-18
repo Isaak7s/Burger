@@ -42,3 +42,7 @@ export const CheckoutContent = styled.main`
     background-color: rgb(26, 26, 26);
   }
 `;
+
+export const ContentItens = styled.div`
+  background-color: rgb(115, 104, 104);
+`;

@@ -3,7 +3,12 @@ import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { OrderSummary } from '../../components/OrderSummary';
 import { CartItensView } from './../../components/CartItensView/index';
-import { ContainerHeader, NavContent, CheckoutContent } from './styles';
+import {
+  ContainerHeader,
+  NavContent,
+  CheckoutContent,
+  ContentItens,
+} from './styles';
 
 export function Cart() {
   return (
@@ -13,12 +18,17 @@ export function Cart() {
       <NavContent>
         <img src={Logo1} />
       </NavContent>
+
       <CheckoutContent>
         <h1>Checkout - Pedido</h1>
         <hr></hr>
       </CheckoutContent>
-      <OrderSummary />
-      <CartItensView />
+
+      <ContentItens>
+        <CartItensView />
+        <OrderSummary />
+      </ContentItens>
+
       <Footer />
     </ContainerHeader>
   );
