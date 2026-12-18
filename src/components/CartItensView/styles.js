@@ -2,5 +2,8 @@ import styled from 'styled-components';
 
 export const ConteinerTable = styled.main`
   width: 843px;
-  height: 522;
+  height: 50vh;
+  .valorFormatado {
+    color: rgb(124, 28, 28);
+  }
 `;
