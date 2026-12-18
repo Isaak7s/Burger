@@ -2,37 +2,40 @@ import styled from 'styled-components';
 
 export const Root = styled.table`
   width: 50%;
+
+  margin: 20px;
+
+  overflow: hidden;
+
   border-collapse: collapse;
-  margin-top: 20px;
+  border-radius: 30px;
   background: #fff;
-  border-radius: 10px;
-  overflow: hidden; /* Garante que os cantos arredondados apareçam */
 `;
 
 export const Header = styled.thead`
-  background-color: #f8f9fa; /* Fundo leve para o header */
+  background-color: rgb(26, 26, 26);
 `;
 
 export const Body = styled.tbody``;
 
-export const Tr = styled.tr`
-  border-bottom: 1px solid #eee;
-`;
-
 export const Th = styled.th`
   padding: 20px;
-  color: #333;
+
   text-align: left;
   font-weight: 600;
+
+  color: rgb(255, 255, 255);
+`;
+
+export const Tr = styled.tr`
+  border-bottom: 2px solid #040404;
 `;
 
 export const Td = styled.td`
-  padding: 20px;
-  vertical-align: middle;
+  padding: 10px;
 
   img {
     width: 80px;
-    border-radius: 8px;
   }
 `;
 
@@ -43,15 +46,21 @@ export const ButtonGroup = styled.div`
   gap: 10px;
 
   button {
-    background: #f8f9fa;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 5px 10px;
-    cursor: pointer;
+    min-width: 30px;
+    min-height: 30px;
+
     font-weight: bold;
 
+    border-radius: 5px;
+    border: 2px solid rgb(0, 0, 0);
+    background: rgb(255, 255, 255);
+
+    cursor: pointer;
     &:hover {
-      background: #e9ecef;
+      background: rgb(177, 180, 184);
+    }
+    &:active {
+      background: rgb(255, 255, 255);
     }
   }
 `;

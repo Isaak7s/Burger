@@ -4,48 +4,43 @@ import { Table } from '../Table';
 export function CartItensView() {
   const { cartProduct, increaseProductinCart, decreaseProductinCart } =
     useCart();
-  console.log(cartProduct);
 
   return (
-    <Table.Root className="ConteinerTable">
-      <Table.Header className="ConteinerTopList">
-        <Table.Tr className="TopList">
-          <Table.Th className="img"></Table.Th>
-          <Table.Th className="img">Itens</Table.Th>
-          <Table.Th className="img">Preço</Table.Th>
-          <Table.Th className="img">Quantidade</Table.Th>
-          <Table.Th className="img">Total</Table.Th>
+    <Table.Root>
+      <Table.Header>
+        <Table.Tr>
+          <Table.Th></Table.Th>
+          <Table.Th>Itens</Table.Th>
+          <Table.Th>Preço</Table.Th>
+          <Table.Th>Quantidade</Table.Th>
+          <Table.Th>Total</Table.Th>
         </Table.Tr>
       </Table.Header>
 
-      <Table.Body className="img">
-        {cartProduct?.length > 0 ? (
+      <Table.Body>
+        {cartProduct?.length > 3 ? (
           cartProduct.map((product) => (
-            <Table.Tr key={product.id} className="img">
-              <Table.Td className="img">
+            <Table.Tr key={product.id}>
+              <Table.Td>
                 <img src={product.url} alt={product.name} />
               </Table.Td>
 
-              <Table.Td className="img">{product.name}</Table.Td>
-              <Table.Td className="valorFormatado">
-                {product.currencyValue}
-              </Table.Td>
-              <Table.Td className="img">
-                <Table.ButtonGroup className="img">
+              <Table.Td>{product.name}</Table.Td>
+              <Table.Td>{product.currencyValue}</Table.Td>
+              <Table.Td>
+                <Table.ButtonGroup>
                   <button onClick={() => decreaseProductinCart(product.id)}>
                     -
                   </button>
-                  <span className="img">{product.quantity}</span>
+                  <span>{product.quantity}</span>
                   <button onClick={() => increaseProductinCart(product.id)}>
                     +
                   </button>
                 </Table.ButtonGroup>
               </Table.Td>
-              <Table.Td className="img">
+              <Table.Td>
                 {/* Se tiver o formatPrice, use ele aqui */}
-                <strong className="img">
-                  R$ {product.quantity * product.price}
-                </strong>
+                <strong>R$ {product.quantity * product.price}</strong>
               </Table.Td>
             </Table.Tr>
           ))
