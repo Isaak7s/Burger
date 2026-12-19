@@ -1,4 +1,4 @@
-export { Body, Header, Root, Td, Th, Tr } from './styles';
+import { Body, Header, Root, Td, Th, Tr, ButtonGroup } from './styles';
 
 export const Table = {
   Root,
@@ -7,4 +7,5 @@ export const Table = {
   Th,
   Tr,
   Body,
+  ButtonGroup,
 };

@@ -20,7 +20,7 @@ export const CartProvider = ({ children }) => {
       const newProductsInCart = cartProduct.map((prd, index) =>
         index === cartIndex ? { ...prd, quantity: prd.quantity + 1 } : prd
       );
-
+      console.log(cartIndex);
       setCartProduct(newProductsInCart);
       updateLocalStorage(newProductsInCart);
     } else {

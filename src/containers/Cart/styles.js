@@ -42,3 +42,9 @@ export const CheckoutContent = styled.main`
     background-color: rgb(26, 26, 26);
   }
 `;
+
+export const ContentItens = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
