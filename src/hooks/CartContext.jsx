@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/set-state-in-effect */
-/* eslint-disable react-refresh/only-export-components */
+//* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState, useMemo } from 'react';
 
 const CartContext = createContext();
@@ -62,15 +62,14 @@ export const CartProvider = ({ children }) => {
     // Quantidade 1: remove o item do carrinho
     if (cartProduct[cartIndex].quantity <= 1) {
       deleteProductinCart(productId);
-      return;
+    } else {
+      const newCart = cartProduct.map((prd) =>
+        prd.id === productId ? { ...prd, quantity: prd.quantity - 1 } : prd
+      );
+
+      setCartProduct(newCart);
+      updateLocalStorage(newCart);
     }
-
-    const newCart = cartProduct.map((prd) =>
-      prd.id === productId ? { ...prd, quantity: prd.quantity - 1 } : prd
-    );
-
-    setCartProduct(newCart);
-    updateLocalStorage(newCart);
   };
 
   // Carrega o carrinho salvo no navegador
@@ -78,7 +77,10 @@ export const CartProvider = ({ children }) => {
     const clientCartData = localStorage.getItem('devburger: cartInfo');
 
     if (clientCartData) {
-      setCartProduct(JSON.parse(clientCartData));
+      const parsed = JSON.parse(clientCartData);
+      // Filtrar itens com quantity <= 0 ao carregar do localStorage
+      const validCart = parsed.filter((prd) => prd.quantity > 0);
+      setCartProduct(validCart);
     }
   }, []);
 

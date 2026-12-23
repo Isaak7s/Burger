@@ -6,6 +6,9 @@ export function CartItensView() {
   const { cartProduct, increaseProductinCart, decreaseProductinCart } =
     useCart();
 
+  // Filtrar itens com quantity > 0 para remover "item fantasma"
+  const validItems = cartProduct.filter((prd) => prd.quantity > 0);
+
   return (
     <Table.Root>
       <Table.Header>
@@ -19,8 +22,8 @@ export function CartItensView() {
       </Table.Header>
 
       <Table.Body>
-        {cartProduct?.length > 1 ? (
-          cartProduct.map((product) => (
+        {validItems.length > 0 ? (
+          validItems.map((product) => (
             <Table.Tr key={product.id}>
               <Table.Td>
                 <img src={product.url} alt={product.name} />

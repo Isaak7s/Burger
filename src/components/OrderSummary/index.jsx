@@ -5,7 +5,10 @@ import { Container, Title, ItemsList, Item, Total } from './styles';
 export function OrderSummary() {
   const { cartProduct } = useCart();
 
-  const items = cartProduct.map((prd) => (
+  // Filtrar apenas itens com quantity > 0 para remover "item fantasma"
+  const validItems = cartProduct.filter((prd) => prd.quantity > 0);
+
+  const items = validItems.map((prd) => (
     <Item key={prd.id}>
       <span>{prd.name || 'Item'}</span>
       <span>
@@ -14,7 +17,7 @@ export function OrderSummary() {
     </Item>
   ));
 
-  const total = cartProduct.reduce(
+  const total = validItems.reduce(
     (sum, prd) => sum + prd.quantity * prd.price,
     0
   );
@@ -25,7 +28,7 @@ export function OrderSummary() {
     <Container>
       <Title>Resumo do Pedido</Title>
       <ItemsList>
-        {items.length > 0 ? items : <span>Nenhum item no carrinho</span>}
+        {validItems.length > 0 ? items : <span>Nenhum item no carrinho</span>}
       </ItemsList>
       <Total>
         <span>Total</span>
