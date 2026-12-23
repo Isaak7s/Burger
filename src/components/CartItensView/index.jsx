@@ -41,9 +41,7 @@ export function CartItensView() {
               </Table.Td>
               <Table.Td>
                 {/* Se tiver o formatPrice, use ele aqui */}
-                <strong>
-                  R$ {formatPrice(product.quantity * product.price)}
-                </strong>
+                <strong>{formatPrice(product.quantity * product.price)}</strong>
               </Table.Td>
             </Table.Tr>
           ))
