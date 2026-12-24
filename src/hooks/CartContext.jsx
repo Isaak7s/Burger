@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/set-state-in-effect */
-//* eslint-disable react-refresh/only-export-components */
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState, useMemo } from 'react';
 
 const CartContext = createContext();
@@ -12,21 +12,64 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('devburger: cartInfo', JSON.stringify(products));
   };
 
+  // Gera um ID único para a LINHA do carrinho (usado em excluir/aumentar/diminuir).
+  // Cada linha do carrinho tem o próprio id — mesmo para o mesmo produto —
+  // então excluir uma linha nunca remove outras (mantém a correção do
+  // bug em que itens sem id/igual apagavam o carrinho inteiro).
+  const makeRowId = () =>
+    typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+
+  // Chave estável do PRODUTO (independe do id da linha do carrinho):
+  // usa o id original da API quando ele existe, senão usa o nome do produto.
+  // É essa chave que agrupa o mesmo produto na mesma linha (soma a quantidade).
+  const buildProductKey = (originalId, name) => {
+    const id =
+      originalId != null && originalId !== '' ? String(originalId) : '';
+
+    return id !== '' ? `id:${id}` : `name:${name || ''}`;
+  };
+
   const addProductinCart = (product) => {
-    // Se o produto da API NÃO tem ID válido, cada clique gera um item novo no carrinho
-    // Isso evita que produtos sem ID se acumulem em um único item com quantidade gigante
+    const key = buildProductKey(product.id, product.name);
 
-    // Gera ID único para este item do carrinho
-    const uniqueId =
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+    // Procura uma linha do carrinho que corresponda ao MESMO produto:
+    // as linhas guardam o id original da API em `productId`
+    // (null quando a API não devolveu id).
+    const existingIndex = cartProduct.findIndex((prd) => {
+      if (buildProductKey(prd.productId, prd.name) === key) return true;
 
-    // Adiciona o produto como novo item com quantity 1 e ID único gerado
-    const newProductsInCart = [
-      ...cartProduct,
-      { ...product, id: uniqueId, quantity: 1 },
-    ];
+      // Compatibilidade com linhas salvas por versões antigas do carrinho
+      // (sem o campo productId): agrupa pelo nome quando o id original
+      // do produto vem da API.
+      return (
+        prd.productId == null &&
+        key.startsWith('id:') &&
+        prd.name === product.name
+      );
+    });
+
+    let newProductsInCart;
+
+    if (existingIndex >= 0) {
+      // Produto já está no carrinho: só aumenta a quantidade
+      newProductsInCart = cartProduct.map((prd, index) =>
+        index === existingIndex ? { ...prd, quantity: prd.quantity + 1 } : prd
+      );
+    } else {
+      // Produto novo: adiciona a linha com quantidade 1,
+      // id único da linha e `productId` com o id original da API (ou null)
+      newProductsInCart = [
+        ...cartProduct,
+        {
+          ...product,
+          id: makeRowId(),
+          productId: product.id != null ? product.id : null,
+          quantity: 1,
+        },
+      ];
+    }
 
     setCartProduct(newProductsInCart);
     updateLocalStorage(newProductsInCart);
