@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/set-state-in-effect */
-/* eslint-disable react-refresh/only-export-components */
+//* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState, useMemo } from 'react';
 
 const CartContext = createContext();
@@ -13,23 +13,23 @@ export const CartProvider = ({ children }) => {
   };
 
   const addProductinCart = (product) => {
-    const cartIndex = cartProduct.findIndex((prd) => prd.id === product.id);
+    // Se o produto da API NÃO tem ID válido, cada clique gera um item novo no carrinho
+    // Isso evita que produtos sem ID se acumulem em um único item com quantidade gigante
 
-    if (cartIndex >= 0) {
-      // Produto já existe: só incrementa a quantidade, sem mutar o array original
-      const newProductsInCart = cartProduct.map((prd, index) =>
-        index === cartIndex ? { ...prd, quantity: prd.quantity + 1 } : prd
-      );
-      console.log(cartIndex);
-      setCartProduct(newProductsInCart);
-      updateLocalStorage(newProductsInCart);
-    } else {
-      // Produto novo: entra com quantity 1 e nunca altera o objeto original
-      const newProductsInCart = [...cartProduct, { ...product, quantity: 1 }];
+    // Gera ID único para este item do carrinho
+    const uniqueId =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(36).substr(2, 9);
 
-      setCartProduct(newProductsInCart);
-      updateLocalStorage(newProductsInCart);
-    }
+    // Adiciona o produto como novo item com quantity 1 e ID único gerado
+    const newProductsInCart = [
+      ...cartProduct,
+      { ...product, id: uniqueId, quantity: 1 },
+    ];
+
+    setCartProduct(newProductsInCart);
+    updateLocalStorage(newProductsInCart);
   };
 
   const clearCart = () => {
@@ -62,15 +62,14 @@ export const CartProvider = ({ children }) => {
     // Quantidade 1: remove o item do carrinho
     if (cartProduct[cartIndex].quantity <= 1) {
       deleteProductinCart(productId);
-      return;
+    } else {
+      const newCart = cartProduct.map((prd) =>
+        prd.id === productId ? { ...prd, quantity: prd.quantity - 1 } : prd
+      );
+
+      setCartProduct(newCart);
+      updateLocalStorage(newCart);
     }
-
-    const newCart = cartProduct.map((prd) =>
-      prd.id === productId ? { ...prd, quantity: prd.quantity - 1 } : prd
-    );
-
-    setCartProduct(newCart);
-    updateLocalStorage(newCart);
   };
 
   // Carrega o carrinho salvo no navegador
@@ -78,7 +77,10 @@ export const CartProvider = ({ children }) => {
     const clientCartData = localStorage.getItem('devburger: cartInfo');
 
     if (clientCartData) {
-      setCartProduct(JSON.parse(clientCartData));
+      const parsed = JSON.parse(clientCartData);
+      // Filtrar itens com quantity <= 0 ao carregar do localStorage
+      const validCart = parsed.filter((prd) => prd.quantity > 0);
+      setCartProduct(validCart);
     }
   }, []);
 
